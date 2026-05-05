@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de CV</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Générateur de CV Professionnel</h1>
+            <p>Créez votre CV en quelques minutes</p>
+        </header>
+
+        <main class="main-content">
+            <div class="form-section">
+                <div class="form-tabs">
+                    <button class="tab-btn active" data-tab="personal"><i class="bi bi-person"></i> Informations personnelles</button>
+                    <button class="tab-btn" data-tab="experience"><i class="bi bi-briefcase"></i> Expérience</button>
+                    <button class="tab-btn" data-tab="education"><i class="bi bi-mortarboard"></i> Formation</button>
+                    <button class="tab-btn" data-tab="skills"><i class="bi bi-gear"></i> Compétences</button>
+                    <button class="tab-btn" data-tab="projects"><i class="bi bi-code-slash"></i> Projets</button>
+                </div>
+
+                <form id="cvForm">
+                    <!-- Personal Information Tab -->
+                    <div class="tab-content active" id="personal-tab">
+                        <div class="form-group">
+                            <label for="fullName"><i class="bi bi-person"></i> Nom complet</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="title"><i class="bi bi-briefcase"></i> Titre professionnel</label>
+                            <input type="text" id="title" name="title" placeholder="Ex: Développeur Web">
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="bi bi-envelope"></i> Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone"><i class="bi bi-telephone"></i> Téléphone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="address"><i class="bi bi-geo-alt"></i> Adresse</label>
+                            <input type="text" id="address" name="address">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin"><i class="bi bi-linkedin"></i> LinkedIn</label>
+                            <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/votreprofil">
+                        </div>
+                        <div class="form-group">
+                            <label for="github"><i class="bi bi-github"></i> GitHub</label>
+                            <input type="url" id="github" name="github" placeholder="https://github.com/votreprofil">
+                        </div>
+                        <div class="form-group">
+                            <label for="summary"><i class="bi bi-card-text"></i> Résumé professionnel</label>
+                            <textarea id="summary" name="summary" rows="4" placeholder="Décrivez votre profil professionnel en quelques lignes..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Experience Tab -->
+                    <div class="tab-content" id="experience-tab">
+                        <div id="experienceList">
+                            <div class="experience-item">
+                                <div class="form-group">
+                                    <label>Poste</label>
+                                    <input type="text" name="expTitle[]" placeholder="Ex: Développeur Frontend">
+                                </div>
+                                <div class="form-group">
+                                    <label>Entreprise</label>
+                                    <input type="text" name="expCompany[]" placeholder="Ex: Tech Company">
+                                </div>
+                                <div class="form-group">
+                                    <label>Période</label>
+                                    <input type="text" name="expPeriod[]" placeholder="Ex: Janvier 2020 - Présent">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea name="expDescription[]" rows="3" placeholder="Décrivez vos responsabilités et réalisations..."></textarea>
+                                </div>
+                                <button type="button" class="remove-btn"><i class="bi bi-trash"></i> Supprimer</button>
+                            </div>
+                        </div>
+                        <button type="button" id="addExperience" class="add-btn"><i class="bi bi-plus-circle"></i> Ajouter une expérience</button>
+                    </div>
+
+                    <!-- Education Tab -->
+                    <div class="tab-content" id="education-tab">
+                        <div id="educationList">
+                            <div class="education-item">
+                                <div class="form-group">
+                                    <label>Diplôme</label>
+                                    <input type="text" name="eduDegree[]" placeholder="Ex: Master en Informatique">
+                                </div>
+                                <div class="form-group">
+                                    <label>Établissement</label>
+                                    <input type="text" name="eduSchool[]" placeholder="Ex: Université de Paris">
+                                </div>
+                                <div class="form-group">
+                                    <label>Période</label>
+                                    <input type="text" name="eduPeriod[]" placeholder="Ex: 2018 - 2020">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea name="eduDescription[]" rows="2" placeholder="Mentions, spécialisations..."></textarea>
+                                </div>
+                                <button type="button" class="remove-btn"><i class="bi bi-trash"></i> Supprimer</button>
+                            </div>
+                        </div>
+                        <button type="button" id="addEducation" class="add-btn"><i class="bi bi-plus-circle"></i> Ajouter une formation</button>
+                    </div>
+
+                    <!-- Skills Tab -->
+                    <div class="tab-content" id="skills-tab">
+                        <div class="skills-section">
+                            <h3>Compétences techniques</h3>
+                            <div id="technicalSkills">
+                                <div class="skill-item">
+                                    <input type="text" name="technicalSkill[]" placeholder="Ex: JavaScript, React, Node.js">
+                                    <button type="button" class="remove-skill-btn"><i class="bi bi-x"></i></button>
+                                </div>
+                            </div>
+                            <button type="button" id="addTechnicalSkill" class="add-btn"><i class="bi bi-plus-circle"></i> Ajouter une compétence</button>
+                        </div>
+                        <div class="skills-section">
+                            <h3>Langues</h3>
+                            <div id="languages">
+                                <div class="skill-item">
+                                    <input type="text" name="language[]" placeholder="Ex: Anglais (C1)">
+                                    <button type="button" class="remove-skill-btn"><i class="bi bi-x"></i></button>
+                                </div>
+                            </div>
+                            <button type="button" id="addLanguage" class="add-btn"><i class="bi bi-plus-circle"></i> Ajouter une langue</button>
+                        </div>
+                    </div>
+
+                    <!-- Projects Tab -->
+                    <div class="tab-content" id="projects-tab">
+                        <div id="projectsList">
+                            <div class="project-item">
+                                <div class="form-group">
+                                    <label>Nom du projet</label>
+                                    <input type="text" name="projectName[]" placeholder="Ex: Application de gestion">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea name="projectDescription[]" rows="3" placeholder="Décrivez le projet et votre rôle..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Technologies utilisées</label>
+                                    <input type="text" name="projectTech[]" placeholder="Ex: React, Node.js, MongoDB">
+                                </div>
+                                <div class="form-group">
+                                    <label>Lien (optionnel)</label>
+                                    <input type="url" name="projectLink[]" placeholder="https://github.com/...">
+                                </div>
+                                <button type="button" class="remove-btn"><i class="bi bi-trash"></i> Supprimer</button>
+                            </div>
+                        </div>
+                        <button type="button" id="addProject" class="add-btn"><i class="bi bi-plus-circle"></i> Ajouter un projet</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="preview-section">
+                <div class="template-selector">
+                    <label>Choisir un template:</label>
+                    <select id="templateSelect">
+                        <option value="modern">Moderne</option>
+                        <option value="classic">Classique</option>
+                        <option value="creative">Créatif</option>
+                        <option value="minimal">Minimaliste</option>
+                        <option value="executive">Exécutif</option>
+                        <option value="developer">Développeur</option>
+                        <option value="designer">Designer</option>
+                        <option value="academic">Académique</option>
+                        <option value="startup">Startup</option>
+                        <option value="dark">Sombre</option>
+                    </select>
+                </div>
+                
+                <div id="cvPreview" class="cv-preview">
+                    <!-- Le CV sera généré ici -->
+                </div>
+
+                <div class="action-buttons">
+                    <button id="generateCV" class="btn-primary"><i class="bi bi-magic"></i> Générer le CV</button>
+                    <button id="downloadPDF" class="btn-secondary"><i class="bi bi-file-pdf"></i> Télécharger PDF</button>
+                    <button id="saveData" class="btn-secondary"><i class="bi bi-save"></i> Sauvegarder</button>
+                    <button id="loadData" class="btn-secondary"><i class="bi bi-upload"></i> Charger</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
