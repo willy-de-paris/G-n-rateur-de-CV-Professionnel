@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Wilfried Melangi — Développement Web</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f7fa;
+    --color-text-primary: #1a2433;
+    --color-text-secondary: #4a5568;
+    --color-border-tertiary: #e2e8f0;
+    --color-border-secondary: #cbd5e0;
+    --border-radius-lg: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body { background: var(--color-background-primary); }
+
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700&family=Space+Mono:wght@400;700&display=swap');
+
+  .cv-wrap {
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .cv-header {
+    background: #0A2540;
+    color: #fff;
+    padding: 32px 48px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: start;
+  }
+  .cv-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin: 0 0 4px;
+    line-height: 1.1;
+  }
+  .cv-title {
+    font-size: 14px;
+    font-weight: 400;
+    color: #3D9CF5;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+  }
+  .cv-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  .cv-contact-item {
+    font-size: 12px;
+    color: #B0C4D8;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cv-contact-item i { font-size: 13px; color: #3D9CF5; }
+  .cv-badge-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .cv-badge {
+    background: rgba(61,156,245,0.15);
+    border: 1px solid #3D9CF5;
+    color: #3D9CF5;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .cv-body {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    flex: 1;
+    min-height: 0;
+  }
+  .cv-left {
+    background: #F7F9FC;
+    padding: 32px 28px;
+    border-right: 0.5px solid var(--color-border-tertiary);
+  }
+  .cv-right {
+    padding: 32px 48px;
+  }
+  .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #3D9CF5;
+    margin: 0 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #3D9CF5;
+  }
+  .section-block { margin-bottom: 28px; }
+
+  .profil-text {
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  .skill-item { margin-bottom: 10px; }
+  .skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 4px;
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+  .skill-pct { font-size: 11px; color: #3D9CF5; font-family: 'Space Mono', monospace; }
+  .skill-bar-bg {
+    height: 4px;
+    background: #E0EAF4;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3D9CF5, #0A2540);
+    border-radius: 2px;
+  }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 11px;
+    background: #E6F1FB;
+    color: #185FA5;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+
+  .lang-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    margin-bottom: 8px;
+    color: var(--color-text-primary);
+  }
+  .lang-level {
+    font-size: 11px;
+    color: #185FA5;
+    background: #E6F1FB;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  .exp-item { margin-bottom: 22px; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px; }
+  .exp-title { font-weight: 700; font-size: 14px; color: var(--color-text-primary); }
+  .exp-date {
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    color: #fff;
+    background: #0A2540;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+  .exp-company { font-size: 12.5px; color: #3D9CF5; font-weight: 500; margin-bottom: 6px; }
+  .exp-list { list-style: none; padding: 0; margin: 0; }
+  .exp-list li {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+  .exp-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #3D9CF5;
+    font-size: 10px;
+    top: 2px;
+  }
+
+  .edu-item { margin-bottom: 16px; }
+  .edu-school { font-weight: 700; font-size: 13.5px; color: var(--color-text-primary); }
+  .edu-degree { font-size: 12px; color: var(--color-text-secondary); margin: 2px 0 0; }
+  .edu-date { font-size: 11px; color: #3D9CF5; font-family: 'Space Mono', monospace; }
+
+  .soft-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .soft-tag {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    border: 0.5px solid var(--color-border-secondary);
+    padding: 3px 9px;
+    border-radius: 10px;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--color-text-primary);
+  }
+  .cert-item i { color: #3D9CF5; font-size: 15px; }
+
+  @media (max-width: 760px) {
+    .cv-body { grid-template-columns: 1fr; }
+    .cv-left { border-right: none; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #0b1220;
+      --color-text-primary: #e6edf5;
+      --color-text-secondary: #9fb0c3;
+      --color-border-tertiary: #1e2a3a;
+      --color-border-secondary: #2a3a4f;
+    }
+    .cv-left { background: #0d1b2a; }
+    .skill-bar-bg { background: #1e3a5f; }
+    .tag { background: #0C447C; color: #B5D4F4; }
+    .lang-level { background: #0C447C; color: #B5D4F4; }
+    .exp-date { background: #3D9CF5; color: #0A2540; }
+  }
+</style>
+</head>
+<body>
+<div class="cv-wrap">
+  <div class="cv-header">
+    <div>
+      <p class="cv-name">Wilfried Melangi</p>
+      <p class="cv-title">Ingénieur Informatique · Développement Web &amp; App</p>
+      <div class="cv-contacts">
+        <span class="cv-contact-item"><i class="ti ti-phone" aria-hidden="true"></i> +33 7 43 69 54 24</span>
+        <span class="cv-contact-item"><i class="ti ti-mail" aria-hidden="true"></i> wilfriedmelangi@gmail.com</span>
+        <span class="cv-contact-item"><i class="ti ti-map-pin" aria-hidden="true"></i> Strasbourg</span>
+        <span class="cv-contact-item"><i class="ti ti-brand-github" aria-hidden="true"></i> willy-de-paris</span>
+        <span class="cv-contact-item"><i class="ti ti-brand-linkedin" aria-hidden="true"></i> Melangi Wilfried</span>
+        <span class="cv-contact-item"><i class="ti ti-license" aria-hidden="true"></i> Permis B</span>
+      </div>
+    </div>
+    <div class="cv-badge-area">
+      <span class="cv-badge">3ᵉ année ingénieur</span>
+      <span class="cv-badge">Stage · 6 mois</span>
+      <span class="cv-badge">Sept. 2026</span>
+    </div>
+  </div>
+
+  <div class="cv-body">
+    <div class="cv-left">
+
+      <div class="section-block">
+        <p class="section-title">Profil</p>
+        <p class="profil-text">Étudiant ingénieur à CESI Strasbourg, passionné par le développement web, mobile et desktop. Expérimenté en Angular, Spring Boot, Laravel et intégration d'API REST. Curieux, rigoureux, motivé à contribuer à des projets innovants.</p>
+      </div>
+
+      <div class="section-block">
+        <p class="section-title">Compétences</p>
+        <div class="skill-item"><div class="skill-label"><span>Angular / TypeScript</span><span class="skill-pct">100%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:100%"></div></div></div>
+        <div class="skill-item"><div class="skill-label"><span>HTML / CSS / JS</span><span class="skill-pct">95%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><div class="skill-label"><span>API REST / Java Back-end</span><span class="skill-pct">90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-label"><span>Spring Boot</span><span class="skill-pct">85%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><div class="skill-label"><span>React / Next.js</span><span class="skill-pct">85%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><div class="skill-label"><span>Laravel / PHP</span><span class="skill-pct">80%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-item"><div class="skill-label"><span>Git / GitHub / Docker</span><span class="skill-pct">80%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-item"><div class="skill-label"><span>React Native / Ionic</span><span class="skill-pct">75%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-item"><div class="skill-label"><span>Python / Django</span><span class="skill-pct">70%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+      </div>
+
+      <div class="section-block">
+        <p class="section-title">Outils</p>
+        <div class="tag-list">
+          <span class="tag">Docker</span><span class="tag">Git</span><span class="tag">Power BI</span>
+          <span class="tag">Power Automate</span><span class="tag">VirtualBox</span>
+          <span class="tag">Photoshop</span><span class="tag">Illustrator</span>
+          <span class="tag">WordPress</span><span class="tag">Agile / Scrum</span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <p class="section-title">Langues</p>
+        <div class="lang-row"><span>Français</span><span class="lang-level">Courant C1</span></div>
+        <div class="lang-row"><span>Anglais</span><span class="lang-level">Courant C1</span></div>
+      </div>
+
+      <div class="section-block">
+        <p class="section-title">Soft skills</p>
+        <div class="soft-grid">
+          <span class="soft-tag">Rigueur</span><span class="soft-tag">Travail en équipe</span>
+          <span class="soft-tag">Autonomie</span><span class="soft-tag">Créativité</span>
+          <span class="soft-tag">Adaptabilité</span><span class="soft-tag">Curiosité tech</span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <p class="section-title">Certification</p>
+        <div class="cert-item"><i class="ti ti-certificate" aria-hidden="true"></i> SCRUM Master</div>
+      </div>
+
+    </div>
+
+    <div class="cv-right">
+
+      <div class="section-block">
+        <p class="section-title">Expériences professionnelles</p>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Développeur Stagiaire</span>
+            <span class="exp-date">Jan–Avr 2026</span>
+          </div>
+          <p class="exp-company"><i class="ti ti-building" aria-hidden="true"></i> Gym Concordia · Schiltigheim, France</p>
+          <ul class="exp-list">
+            <li>Développement et amélioration d'une plateforme web sous Laravel (PHP)</li>
+            <li>Système d'emailing avancé : queue, historique, envoi programmé, relances automatiques</li>
+            <li>Intégration d'un chatbot intelligent via API DeepSeek avec système de fallback</li>
+            <li>Modules métiers : billetterie (salles, places, réservations), suivi des bugs (Mantis), gestion des sponsors</li>
+            <li>Développement d'une PWA avec mode hors ligne</li>
+            <li>Maintenance et réduction de la dette technique</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Développeur Stagiaire</span>
+            <span class="exp-date">Avr–Août 2025</span>
+          </div>
+          <p class="exp-company"><i class="ti ti-building" aria-hidden="true"></i> SKLF Groupe · Site CDP/DQP</p>
+          <ul class="exp-list">
+            <li>Conception et développement de nouvelles fonctionnalités (Angular + Spring Boot)</li>
+            <li>Travail en équipe avec méthodologie agile, respect des délais</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Développeur Stagiaire</span>
+            <span class="exp-date">Juil–Août 2024</span>
+          </div>
+          <p class="exp-company"><i class="ti ti-building" aria-hidden="true"></i> SKLF Groupe · Orientude (post-BAC)</p>
+          <ul class="exp-list">
+            <li>Développement WordPress (PHP)</li>
+            <li>Intégration d'interfaces et collaboration avec l'équipe</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <p class="section-title">Formation</p>
+        <div class="edu-item">
+          <p class="edu-date">2025 – Aujourd'hui</p>
+          <p class="edu-school">CESI Strasbourg · FISE anglophone</p>
+          <p class="edu-degree">Ingénieur en informatique (en cours) – 3ᵉ année</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-date">2022 – 2025</p>
+          <p class="edu-school">Institut Universitaire Saint Jean du Cameroun</p>
+          <p class="edu-degree">Licence Professionnelle en Conception d'Applications</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <p class="section-title">Systèmes &amp; langages</p>
+        <div class="tag-list">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span><span class="tag">Java</span><span class="tag">PHP</span>
+          <span class="tag">Python</span><span class="tag">C++</span><span class="tag">C#</span>
+          <span class="tag">Linux Ubuntu</span><span class="tag">Windows</span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <p class="section-title">Centres d'intérêt</p>
+        <div class="tag-list">
+          <span class="soft-tag"><i class="ti ti-ball-football" aria-hidden="true"></i> Football</span>
+          <span class="soft-tag">Volleyball</span>
+          <span class="soft-tag">Handball</span>
+          <span class="soft-tag"><i class="ti ti-music" aria-hidden="true"></i> Musique</span>
+          <span class="soft-tag"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i> Cuisine</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

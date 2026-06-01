@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Wilfried Melangi — Cybersécurité</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f4f6f8;
+    --color-text-primary: #161b22;
+    --color-text-secondary: #4a5568;
+    --color-border-tertiary: #e2e8f0;
+    --color-border-secondary: #cbd5e0;
+    --border-radius-lg: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body { background: var(--color-background-primary); }
+
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  .cy-wrap {
+    font-family: 'IBM Plex Sans', sans-serif;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-background-primary);
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    color: var(--color-text-primary);
+    display: flex;
+    flex-direction: column;
+  }
+  .cy-header {
+    background: #0D1117;
+    padding: 30px 48px 26px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: start;
+    border-bottom: 2px solid #00C896;
+  }
+  .cy-mono { font-family: 'IBM Plex Mono', monospace; }
+  .cy-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 2px;
+    line-height: 1.2;
+  }
+  .cy-name span { color: #00C896; }
+  .cy-title {
+    font-size: 13px;
+    color: #8B949E;
+    letter-spacing: 0.5px;
+    margin: 0 0 14px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .cy-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+  .cy-ci {
+    font-size: 12px;
+    color: #8B949E;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .cy-ci i { font-size: 13px; color: #00C896; }
+  .cy-right-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .cy-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #00C896;
+    border: 1px solid #00C896;
+    padding: 4px 12px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .cy-body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    flex: 1;
+    min-height: 0;
+  }
+  .cy-main { padding: 32px 48px; }
+  .cy-sidebar {
+    padding: 32px 28px;
+    border-left: 0.5px solid var(--color-border-tertiary);
+    background: #F4F6F8;
+  }
+  .cy-sec-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #00C896;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cy-sec-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #00C896;
+    opacity: 0.4;
+  }
+  .cy-section { margin-bottom: 28px; }
+
+  .cy-profil {
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--color-text-secondary);
+    border-left: 3px solid #00C896;
+    padding-left: 14px;
+    margin: 0;
+  }
+
+  .cy-exp { margin-bottom: 22px; }
+  .cy-exp-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cy-exp-role { font-weight: 600; font-size: 14px; color: var(--color-text-primary); }
+  .cy-exp-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: #00C896;
+    background: rgba(0,200,150,0.1);
+    border: 1px solid rgba(0,200,150,0.3);
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .cy-exp-org { font-size: 12px; color: #00C896; margin: 2px 0 8px; font-weight: 500; }
+  .cy-exp-list { list-style: none; padding: 0; margin: 0; }
+  .cy-exp-list li {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+  .cy-exp-list li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: #00C896;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    top: 1px;
+  }
+  .cy-highlight {
+    background: rgba(0,200,150,0.08);
+    border: 1px solid rgba(0,200,150,0.25);
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 11px;
+    color: #007A5E;
+    font-family: 'IBM Plex Mono', monospace;
+    display: inline-block;
+    margin: 2px 3px 2px 0;
+  }
+
+  .cy-edu { margin-bottom: 14px; }
+  .cy-edu-school { font-weight: 600; font-size: 13px; color: var(--color-text-primary); }
+  .cy-edu-deg { font-size: 12px; color: var(--color-text-secondary); margin: 1px 0 0; }
+  .cy-edu-date { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #00C896; }
+
+  .cy-skill-cat { margin-bottom: 14px; }
+  .cy-skill-cat-name { font-size: 11px; font-weight: 600; color: var(--color-text-secondary); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .cy-tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cy-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #007A5E;
+    background: rgba(0,200,150,0.1);
+    border: 1px solid rgba(0,200,150,0.25);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .cy-tag-gray {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .cy-lang-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: var(--color-text-primary);
+  }
+  .cy-lang-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #007A5E;
+    background: rgba(0,200,150,0.1);
+    border: 1px solid rgba(0,200,150,0.25);
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+
+  .cy-soft { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cy-soft-tag {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    border: 0.5px solid var(--color-border-secondary);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  @media (max-width: 760px) {
+    .cy-body { grid-template-columns: 1fr; }
+    .cy-sidebar { border-left: none; border-top: 0.5px solid var(--color-border-tertiary); }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #0b1220;
+      --color-text-primary: #e6edf5;
+      --color-text-secondary: #9fb0c3;
+      --color-border-tertiary: #1e2a3a;
+      --color-border-secondary: #2a3a4f;
+      --color-background-secondary: #11192a;
+    }
+    .cy-sidebar { background: #0d1117; border-left-color: #00C896; }
+    .cy-tag { color: #00C896; }
+    .cy-highlight { color: #00C896; }
+    .cy-lang-badge { color: #00C896; }
+  }
+</style>
+</head>
+<body>
+<div class="cy-wrap">
+  <div class="cy-header">
+    <div>
+      <p class="cy-name">Wilfried <span>Melangi</span></p>
+      <p class="cy-title">Ingénieur Informatique · Cybersécurité &amp; Développement</p>
+      <div class="cy-contacts">
+        <span class="cy-ci"><i class="ti ti-phone" aria-hidden="true"></i> +33 7 43 69 54 24</span>
+        <span class="cy-ci"><i class="ti ti-mail" aria-hidden="true"></i> wilfriedmelangi@gmail.com</span>
+        <span class="cy-ci"><i class="ti ti-map-pin" aria-hidden="true"></i> Strasbourg</span>
+        <span class="cy-ci"><i class="ti ti-brand-github" aria-hidden="true"></i> willy-de-paris</span>
+        <span class="cy-ci"><i class="ti ti-brand-linkedin" aria-hidden="true"></i> Melangi Wilfried</span>
+        <span class="cy-ci"><i class="ti ti-license" aria-hidden="true"></i> Permis B</span>
+      </div>
+    </div>
+    <div class="cy-right-header">
+      <span class="cy-pill">3ᵉ année ingénieur</span>
+      <span class="cy-pill">Stage 6 mois</span>
+      <span class="cy-pill">Sept. 2026</span>
+    </div>
+  </div>
+
+  <div class="cy-body">
+    <div class="cy-main">
+
+      <div class="cy-section">
+        <p class="cy-sec-title">Profil</p>
+        <p class="cy-profil">Étudiant ingénieur à CESI Strasbourg (FISE anglophone), passionné par la cybersécurité et le développement sécurisé. Formé sur Linux Kali, les environnements virtualisés et les pratiques de sécurité logicielle. Solide expérience en développement web (Angular, Spring Boot, Laravel) qui renforce ma capacité à auditer et sécuriser des applications. Motivé à mettre mes compétences au service de la protection des systèmes d'information.</p>
+      </div>
+
+      <div class="cy-section">
+        <p class="cy-sec-title">Expériences professionnelles</p>
+
+        <div class="cy-exp">
+          <div class="cy-exp-top">
+            <span class="cy-exp-role">Développeur Stagiaire</span>
+            <span class="cy-exp-date">Jan–Avr 2026</span>
+          </div>
+          <p class="cy-exp-org"><i class="ti ti-building" aria-hidden="true"></i> Gym Concordia · Schiltigheim, France</p>
+          <ul class="cy-exp-list">
+            <li>Développement d'une plateforme web Laravel avec intégration sécurisée d'API (DeepSeek) et système de fallback</li>
+            <li>Mise en place d'un outil interne de suivi des bugs (Mantis) — gestion des vulnérabilités applicatives</li>
+            <li>Développement d'une PWA avec gestion hors ligne et réduction de la dette technique</li>
+            <li>Système d'emailing sécurisé : queue, historique, envoi programmé, relances automatiques</li>
+          </ul>
+          <div style="margin-top:8px">
+            <span class="cy-highlight">Laravel</span>
+            <span class="cy-highlight">API sécurisée</span>
+            <span class="cy-highlight">Gestion bugs</span>
+            <span class="cy-highlight">PWA</span>
+          </div>
+        </div>
+
+        <div class="cy-exp">
+          <div class="cy-exp-top">
+            <span class="cy-exp-role">Développeur Stagiaire</span>
+            <span class="cy-exp-date">Avr–Août 2025</span>
+          </div>
+          <p class="cy-exp-org"><i class="ti ti-building" aria-hidden="true"></i> SKLF Groupe · Plateforme CDP/DQP</p>
+          <ul class="cy-exp-list">
+            <li>Développement de fonctionnalités Angular + Spring Boot sur une application sensible (gestion d'examens professionnels)</li>
+            <li>Respect des bonnes pratiques de qualité logicielle (Clean Code, revues de code) en méthodologie agile</li>
+          </ul>
+          <div style="margin-top:8px">
+            <span class="cy-highlight">Angular</span>
+            <span class="cy-highlight">Spring Boot</span>
+            <span class="cy-highlight">Clean Code</span>
+          </div>
+        </div>
+
+        <div class="cy-exp">
+          <div class="cy-exp-top">
+            <span class="cy-exp-role">Développeur Stagiaire</span>
+            <span class="cy-exp-date">Juil–Août 2024</span>
+          </div>
+          <p class="cy-exp-org"><i class="ti ti-building" aria-hidden="true"></i> SKLF Groupe · Orientude</p>
+          <ul class="cy-exp-list">
+            <li>Développement WordPress (PHP), intégration d'interfaces, collaboration d'équipe</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cy-section">
+        <p class="cy-sec-title">Formation</p>
+        <div class="cy-edu">
+          <p class="cy-edu-date">2025 – Aujourd'hui</p>
+          <p class="cy-edu-school">CESI Strasbourg · FISE anglophone</p>
+          <p class="cy-edu-deg">Ingénieur en informatique (en cours) – 3ᵉ année</p>
+        </div>
+        <div class="cy-edu">
+          <p class="cy-edu-date">2022 – 2025</p>
+          <p class="cy-edu-school">Institut Universitaire Saint Jean du Cameroun</p>
+          <p class="cy-edu-deg">Licence Professionnelle en Conception d'Applications</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cy-sidebar">
+
+      <div class="cy-section">
+        <p class="cy-sec-title">Cyber &amp; Sécurité</p>
+        <div class="cy-tag-list">
+          <span class="cy-tag">Linux Kali</span>
+          <span class="cy-tag">Linux Ubuntu</span>
+          <span class="cy-tag">VirtualBox</span>
+          <span class="cy-tag">Sécurité applicative</span>
+          <span class="cy-tag">API sécurisée</span>
+          <span class="cy-tag">Gestion vulnérabilités</span>
+          <span class="cy-tag">Clean Code</span>
+          <span class="cy-tag">Tests logiciels</span>
+          <span class="cy-tag">Docker</span>
+        </div>
+      </div>
+
+      <div class="cy-section">
+        <p class="cy-sec-title">Développement</p>
+        <div class="cy-skill-cat">
+          <p class="cy-skill-cat-name">Front-end</p>
+          <div class="cy-tag-list">
+            <span class="cy-tag-gray">Angular</span><span class="cy-tag-gray">TypeScript</span>
+            <span class="cy-tag-gray">React</span><span class="cy-tag-gray">Next.js</span>
+          </div>
+        </div>
+        <div class="cy-skill-cat">
+          <p class="cy-skill-cat-name">Back-end</p>
+          <div class="cy-tag-list">
+            <span class="cy-tag-gray">Spring Boot</span><span class="cy-tag-gray">Laravel</span>
+            <span class="cy-tag-gray">Django</span><span class="cy-tag-gray">API REST</span>
+          </div>
+        </div>
+        <div class="cy-skill-cat">
+          <p class="cy-skill-cat-name">Langages</p>
+          <div class="cy-tag-list">
+            <span class="cy-tag-gray">Java</span><span class="cy-tag-gray">Python</span>
+            <span class="cy-tag-gray">PHP</span><span class="cy-tag-gray">C++</span>
+            <span class="cy-tag-gray">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cy-section">
+        <p class="cy-sec-title">Langues</p>
+        <div class="cy-lang-row"><span>Français</span><span class="cy-lang-badge">C1</span></div>
+        <div class="cy-lang-row"><span>Anglais</span><span class="cy-lang-badge">C1</span></div>
+      </div>
+
+      <div class="cy-section">
+        <p class="cy-sec-title">Certification</p>
+        <div style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-text-primary);">
+          <i class="ti ti-certificate" style="color:#00C896; font-size:15px;" aria-hidden="true"></i> SCRUM Master
+        </div>
+      </div>
+
+      <div class="cy-section">
+        <p class="cy-sec-title">Soft skills</p>
+        <div class="cy-soft">
+          <span class="cy-soft-tag">Rigueur</span>
+          <span class="cy-soft-tag">Analyse</span>
+          <span class="cy-soft-tag">Autonomie</span>
+          <span class="cy-soft-tag">Équipe</span>
+          <span class="cy-soft-tag">Curiosité</span>
+          <span class="cy-soft-tag">Adaptabilité</span>
+        </div>
+      </div>
+
+      <div class="cy-section">
+        <p class="cy-sec-title">Centres d'intérêt</p>
+        <div class="cy-soft">
+          <span class="cy-soft-tag">Football</span>
+          <span class="cy-soft-tag">Volleyball</span>
+          <span class="cy-soft-tag">Handball</span>
+          <span class="cy-soft-tag">Musique</span>
+          <span class="cy-soft-tag">Cuisine</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
